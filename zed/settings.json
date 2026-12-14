@@ -49,9 +49,34 @@
   "ui_font_family": "TX-02",
   "theme": {
     "mode": "dark",
-    "light": "One Light",
-    "dark": "One Dark"
+    "light": "Gruvbox Light",
+    "dark": "Gruvbox Dark Soft"
   },
   "vim_mode": true,
-  "cursor_blink": false
+  "cursor_blink": false,
+  "languages": {
+    "Go": {
+      "inlay_hints": {
+        "enabled": true
+      }
+    }
+  },
+  "lsp": {
+    "gopls": {
+      "initialization_options": {
+        "usePlaceholders": true,
+        "completeUnimported": false,
+        "experimentalPostfixCompletions": true,
+        "hints": {
+          "assignVariableTypes": false,
+          "compositeLiteralFields": false,
+          "compositeLiteralTypes": false,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "parameterNames": true,
+          "rangeVariableTypes": true
+        }
+      }
+    }
+  }
 }

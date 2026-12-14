@@ -1,8 +1,38 @@
 [
   {
-    "context": "vim_mode == normal",
+    "context": "Workspace",
+    // Caps Lock is mapped to these four modifiers by Raycast's Hyper Key with Include Shift.
     "bindings": {
-      ", r": ["task::Spawn", { "task_name": "go run main" }]
+      "ctrl-alt-cmd-shift-h": "workspace::ActivatePaneLeft",
+      "ctrl-alt-cmd-shift-j": "workspace::ActivatePaneDown",
+      "ctrl-alt-cmd-shift-k": "workspace::ActivatePaneUp",
+      "ctrl-alt-cmd-shift-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "Editor && mode == full && extension == go && vim_mode == normal && !VimWaiting && !menu",
+    // Use comma as the leader for custom Vim shortcuts.
+    "bindings": {
+      ", a": ["task::Spawn", { "task_name": "Go: Switch Source/Test File" }],
+      ", b": ["task::Spawn", { "task_name": "Go Build" }],
+      ", r": ["task::Spawn", { "task_name": "go run main" }],
+      ", t": ["editor::SpawnNearestTask", { "reveal": "no_focus" }],
+      ", d s": "debugger::Start",
+      ", d c": "debugger::Continue",
+      ", d r": "debugger::Restart",
+      ", d p": "debugger::Pause",
+      ", d n": "debugger::StepOver",
+      ", d i": "debugger::StepInto",
+      ", d o": "debugger::StepOut",
+      ", d q": "debugger::Stop",
+      ", d b": "editor::ToggleBreakpoint",
+      ", g b": "editor::BlameHover"
+    }
+  },
+  {
+    "context": "Editor && extension == py && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
+    "bindings": {
+      ", r": "repl::Run"
     }
   }
 ]

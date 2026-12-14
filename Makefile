@@ -13,8 +13,10 @@ config:
 
 
 	[ -f ~/.config/ghostty/config ] || ln -s $(PWD)/ghostty/ghostty.config ~/.config/ghostty/config
-	[ -f ~/.config/zed ] || ln -s $(PWD)/zed/settings.json ~/.config/zed/settings.json
-	[ -f ~/.config/fish ] || ln -s $(PWD)/fish/config.fish ~/.config/fish/config.fish
+	[ -e ~/.config/zed/settings.json ] || ln -s "$(CURDIR)/zed/settings.json" ~/.config/zed/settings.json
+	[ -e ~/.config/zed/keymap.json ] || ln -s "$(CURDIR)/zed/keymap.json" ~/.config/zed/keymap.json
+	[ -e ~/.config/zed/tasks.json ] || ln -s "$(CURDIR)/zed/tasks.json" ~/.config/zed/tasks.json
+	[ -e ~/.config/fish/config.fish ] || ln -s "$(CURDIR)/fish/config.fish" ~/.config/fish/config.fish
 	[ -f ~/.gitconfig ] || ln -s $(PWD)/git/gitconfig ~/.gitconfig
 
 shell:

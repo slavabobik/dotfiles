@@ -1,8 +1,25 @@
 [
   {
+    "label": "Go: Switch Source/Test File",
+    "command": "case \"$GO_SOURCE_FILE\" in\n  *_test.go) alternate=\"${GO_SOURCE_FILE%_test.go}.go\" ;;\n  *.go) alternate=\"${GO_SOURCE_FILE%.go}_test.go\" ;;\n  *) printf 'Open a Go file first.\\n' >&2; exit 1 ;;\nesac\nif [ ! -f \"$alternate\" ]; then\n  printf 'No matching file: %s\\n' \"$alternate\" >&2\n  exit 1\nfi\nexec zed --existing \"$alternate\"",
+    "env": { "GO_SOURCE_FILE": "$ZED_FILE" },
+    "shell": { "program": "/bin/sh" },
+    "reveal": "never",
+    "hide": "on_success"
+  },
+  {
+    "label": "Go Build",
+    "command": "go build .",
+    "cwd": "$ZED_DIRNAME",
+    "save": "all",
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  {
     "label": "go run main",
     "command": "go run .",
     "cwd": "$ZED_DIRNAME",
+    "save": "all",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
