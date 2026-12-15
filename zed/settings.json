@@ -69,7 +69,7 @@
         "experimentalPostfixCompletions": true,
         "hints": {
           "assignVariableTypes": false,
-          "compositeLiteralFields": false,
+          "compositeLiteralFields": true,
           "compositeLiteralTypes": false,
           "constantValues": true,
           "functionTypeParameters": true,

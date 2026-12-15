@@ -10,6 +10,13 @@
     }
   },
   {
+    "context": "(Editor && mode == full) || Terminal || EmptyPane",
+    "bindings": {
+      "cmd-d": "pane::SplitRight",
+      "cmd-shift-d": "pane::SplitDown"
+    }
+  },
+  {
     "context": "Editor && mode == full && extension == go && vim_mode == normal && !VimWaiting && !menu",
     // Use comma as the leader for custom Vim shortcuts.
     "bindings": {
@@ -26,7 +33,27 @@
       ", d o": "debugger::StepOut",
       ", d q": "debugger::Stop",
       ", d b": "editor::ToggleBreakpoint",
-      ", g b": "editor::BlameHover"
+      ", g b": "editor::BlameHover",
+      ", g r": "editor::FindAllReferences",
+      ", v": "editor::GoToDefinitionSplit"
+    }
+  },
+  {
+    "context": "Editor && mode == full && extension == go && (vim_mode == normal || vim_mode == visual || vim_mode == operator) && !menu",
+    "bindings": {
+      "] ]": "vim::NextMethodStart",
+      "] [": "vim::NextMethodEnd",
+      "[ [": "vim::PreviousMethodStart",
+      "[ ]": "vim::PreviousMethodEnd"
+    }
+  },
+  {
+    "context": "Editor && mode == full && extension == go && vim_mode == normal && !VimCount && !menu",
+    "bindings": {
+      "j": ["vim::Down", { "display_lines": true }],
+      "k": ["vim::Up", { "display_lines": true }],
+      "0": ["vim::StartOfLine", { "display_lines": true }],
+      "$": ["vim::EndOfLine", { "display_lines": true }]
     }
   },
   {
